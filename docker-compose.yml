@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:14-alpine
+    container_name: river_monitoring_db
+    environment:
+      POSTGRES_USER: river_user
+      POSTGRES_PASSWORD: river_password
+      POSTGRES_DB: river_monitoring
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - river_network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: river_monitoring_api
+    environment:
+      DATABASE_URL: postgresql://river_user:river_password@postgres:5432/river_monitoring
+      SECRET_KEY: ${SECRET_KEY}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    volumes:
+      - ./backend:/app
+      - ./ml-models:/ml-models
+    networks:
+      - river_network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: river_monitoring_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_URL: http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - river_network
+    command: npm run dev -- --host
+
+  # Redis Cache (Optional)
+  redis:
+    image: redis:7-alpine
+    container_name: river_monitoring_cache
+    ports:
+      - "6379:6379"
+    networks:
+      - river_network
+
+volumes:
+  postgres_data:
+
+networks:
+  river_network:
+    driver: bridge
