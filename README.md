@@ -289,11 +289,7 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file.
 - **Frontend** - React/UI design
 - **DevOps** - Deployment & infrastructure
 
-## 📧 Contact
 
-- Website: [rcnmt.com](https://rcnmt.com)
-- Email: contact@rcnmt.com
-- Twitter: [@rcnmt_platform](https://twitter.com/rcnmt_platform)
 
 ## 🙏 Acknowledgments
 
@@ -308,6 +304,5 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file.
 
 **Made with 💧 for a cleaner future**
 
-[Website](https://rcnmt.com) • [Documentation](https://docs.rcnmt.com) • [API](https://api.rcnmt.com)
 
 </div>
